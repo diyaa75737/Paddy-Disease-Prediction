@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result - PaddyCare</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f8f3;
+            color: #243b2a;
+            min-height: 100vh;
+        }
+
+        nav {
+            background: #176b3a;
+            color: white;
+            padding: 20px 8%;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 18px;
+            padding: 35px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        h1 {
+            color: #176b3a;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #718074;
+            margin-bottom: 30px;
+        }
+
+        .image-box {
+            margin: 20px auto;
+        }
+
+        .image-box img {
+            width: 100%;
+            max-width: 350px;
+            height: 280px;
+            object-fit: contain;
+            border-radius: 12px;
+            border: 2px solid #dcebdd;
+            padding: 8px;
+            background: #f8fbf8;
+        }
+
+        .result-details {
+            background: #f1f8f1;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .result-details h2 {
+            color: #176b3a;
+            font-size: 27px;
+            margin: 12px 0;
+        }
+
+        .confidence {
+            font-size: 18px;
+            color: #435b48;
+            margin-top: 15px;
+        }
+
+        .confidence span {
+            color: #176b3a;
+            font-weight: bold;
+        }
+
+        .healthy-message {
+            background: #fff8e6;
+            border-left: 5px solid #e3a72f;
+            padding: 15px;
+            margin-top: 20px;
+            text-align: left;
+            border-radius: 8px;
+            color: #71551b;
+            line-height: 1.6;
+        }
+
+        .button {
+            display: inline-block;
+            background: #176b3a;
+            color: white;
+            padding: 14px 30px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: #10532c;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #718074;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px auto;
+            }
+
+            .result-card {
+                padding: 20px;
+            }
+
+            .result-details h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        PaddyCare
+    </nav>
+
+    <div class="container">
+        <div class="result-card">
+
+            <h1>Prediction Result</h1>
+            <p class="subtitle">
+                Your uploaded rice leaf has been analysed.
+            </p>
+
+            <div class="image-box">
+                <img
+                    src="{{ url_for('static', filename='uploads/' + image_path) }}"
+                    alt="Uploaded rice leaf image"
+                >
+            </div>
+
+            <div class="result-details">
+
+                <p>Predicted Disease</p>
+
+                <h2>{{ prediction }}</h2>
+
+                <p class="confidence">
+                    Model Confidence:
+                    <span>{{ confidence }}%</span>
+                </p>
+
+            </div>
+
+            {% if prediction == "Healthy Rice Leaf" %}
+                <div class="healthy-message">
+                    <strong>Note:</strong>
+                    The model predicts that this leaf is healthy.
+                    Please remember that an AI prediction is not a
+                    guaranteed diagnosis. Check the leaf carefully
+                    if you can see any visible symptoms.
+                </div>
+            {% endif %}
+
+            <a href="/" class="button">
+                Predict Another Image
+            </a>
+
+        </div>
+    </div>
+
+    <footer>
+        © 2026 PaddyCare | Paddy Disease Prediction System
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,333 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f7f0;
+    color: #243b2a;
+}
+
+.navbar {
+    background: #14532d;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar h2 {
+    font-size: 25px;
+}
+
+.navbar span {
+    font-size: 14px;
+}
+
+.hero {
+    min-height: 580px;
+    padding: 65px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.hero-content {
+    max-width: 480px;
+}
+
+.hero-content h1 {
+    font-size: 45px;
+    color: #14532d;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #607064;
+}
+
+.upload-card {
+    background: white;
+    width: 420px;
+    max-width: 100%;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px #00000012;
+    text-align: center;
+}
+
+.upload-card h2 {
+    color: #14532d;
+    margin-bottom: 10px;
+}
+
+.upload-card p {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.upload-area {
+    border: 2px dashed #4b9b62;
+    padding: 30px 15px;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+.upload-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.upload-area label {
+    display: inline-block;
+    background: #e4f4e7;
+    color: #14532d;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.upload-area input {
+    display: block;
+    width: 100%;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+.upload-area p {
+    font-size: 12px;
+    margin: 15px 0 0;
+}
+
+#preview {
+    display: none;
+    width: 100%;
+    max-height: 230px;
+    object-fit: contain;
+    margin: 15px 0;
+    border-radius: 10px;
+}
+
+.predict-btn {
+    background: #15803d;
+    color: white;
+    border: none;
+    padding: 15px;
+    width: 100%;
+    border-radius: 9px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.predict-btn:hover {
+    background: #166534;
+}
+
+.features {
+    padding: 50px 8%;
+    text-align: center;
+}
+
+.features h2 {
+    color: #14532d;
+    margin-bottom: 30px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.feature {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.feature h3 {
+    margin-bottom: 12px;
+    color: #166534;
+}
+
+.feature p {
+    color: #777;
+    line-height: 1.5;
+}
+
+.result-container {
+    max-width: 900px;
+    margin: 45px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.result-container h1 {
+    color: #14532d;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.result-card,
+.probability-card {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px #0000000c;
+}
+
+.result-card {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    flex-wrap: wrap;
+    text-align: left;
+}
+
+.result-image {
+    width: 280px;
+    height: 260px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.prediction-info {
+    flex: 1;
+    min-width: 200px;
+}
+
+.prediction-info h3 {
+    margin: 15px 0;
+    color: #555;
+}
+
+.disease-name {
+    color: #166534;
+    margin-bottom: 15px;
+}
+
+.status {
+    display: inline-block;
+    padding: 10px;
+    border-radius: 8px;
+    margin: 10px 0;
+    font-weight: bold;
+}
+
+.healthy {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.disease {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.confidence {
+    color: #15803d;
+    margin: 10px 0;
+}
+
+.progress {
+    width: 100%;
+    height: 12px;
+    background: #e5e7eb;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #16a34a;
+    border-radius: 20px;
+}
+
+.probability-card {
+    text-align: left;
+}
+
+.probability-card h2 {
+    margin-bottom: 25px;
+    color: #14532d;
+}
+
+.probability-row {
+    margin-bottom: 20px;
+}
+
+.probability-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.back-btn {
+    display: inline-block;
+    padding: 14px 25px;
+    background: #166534;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    margin: 15px;
+}
+
+.error {
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+footer {
+    background: #14532d;
+    color: white;
+    padding: 22px;
+    text-align: center;
+    margin-top: 30px;
+}
+
+@media(max-width: 700px) {
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .hero {
+        padding: 35px 5%;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .result-card {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .result-image {
+        max-width: 100%;
+    }
+}
